@@ -13,15 +13,15 @@ let umdOutput = {
   file: 'dist/limu.js',
 };
 
-const isCJS = process.env.CJS === 'true';
-if (isCJS) {
-  umdOutput.format = 'cjs';
+const isMJS = process.env.MJS === 'true';
+if (isMJS) {
+  umdOutput.format = 'es';
   umdOutput.file = 'dist/limu.mjs';
 }
 
 if (process.env.MIN === 'true') {
   plugins.push(terser());
-  umdOutput.file = `dist/limu.min.${isCJS ? 'mjs' : 'js'}`;
+  umdOutput.file = `dist/limu.min.${isMJS ? 'mjs' : 'js'}`;
 }
 
 module.exports = {
